@@ -90,20 +90,6 @@
   </div>
 </section>
 
-<section class="yz-sec yz-pricing" style="background-image: url('./NYBPNIQ3.jpg');">
-  <h2>السعر</h2>
-  <div class="yz-price">
-    <div class="yz-amount"><b>300</b><span>جنيه للفيديو</span><s>350</s></div>
-    <p class="yz-offer">سعر العرض لفترة محدودة.</p>
-    <div class="yz-count" dir="ltr" role="timer" aria-label="الوقت المتبقي على نهاية العرض">
-      <div class="yz-cell"><b id="yz-d">00</b><span>يوم</span></div>
-      <div class="yz-cell"><b id="yz-h">00</b><span>ساعة</span></div>
-      <div class="yz-cell"><b id="yz-m">00</b><span>دقيقة</span></div>
-      <div class="yz-cell"><b id="yz-s">00</b><span>ثانية</span></div>
-    </div>
-  </div>
-</section>
-
 <section class="yz-sec">
   <h2>الخطوات</h2>
   <ol class="yz-steps">
@@ -152,23 +138,6 @@ var YZ_REVIEWS = [
     })
     .catch(function () { /* لو العدّاد مش راضي يرد، منعرضش رقم وهمي */ });
 
-  // 2) عدّاد العرض: 3 أيام بتتجدد لوحدها
-  var OFFER_END = new Date('2026-11-27T23:59:59+02:00').getTime();
-  var PERIOD = 259200000;
-  var d = document.getElementById('yz-d'), h = document.getElementById('yz-h'),
-      m = document.getElementById('yz-m'), s = document.getElementById('yz-s');
-  function pad(n) { return String(n).padStart(2, '0'); }
-  function tick() {
-    var now = Date.now(), left = OFFER_END - now;
-    if (left <= 0) left = PERIOD - (now - OFFER_END) % PERIOD;
-    var t = Math.floor(left / 1000);
-    d.textContent = pad(Math.floor(t / 86400));
-    h.textContent = pad(Math.floor(t % 86400 / 3600));
-    m.textContent = pad(Math.floor(t % 3600 / 60));
-    s.textContent = pad(t % 60);
-  }
-  tick();
-  setInterval(tick, 1000);
 
 
   // 4) فورم التعليق: بيجهز الرسالة ويفتح واتساب
@@ -225,4 +194,4 @@ var YZ_REVIEWS = [
 })();
 </script>
 </body>
-</html>
+          </html>
