@@ -250,14 +250,6 @@ footer{border-top:1px solid var(--line2);padding:26px 0;color:var(--dim);font-si
 <section class="sec" id="price"><div class="wrap">
   <div class="price rv">
     <span class="en">05 / Price</span>
-    <div class="amt"><b class="gold">300</b><span>جنيه للفيديو</span><s>350</s></div>
-    <p class="offer">سعر العرض لفترة محدودة.</p>
-    <div class="count" role="timer" aria-label="الوقت المتبقي على نهاية العرض">
-      <div class="cell"><b id="yz-d">00</b><span>يوم</span></div>
-      <div class="cell"><b id="yz-h">00</b><span>ساعة</span></div>
-      <div class="cell"><b id="yz-m">00</b><span>دقيقة</span></div>
-      <div class="cell"><b id="yz-s">00</b><span>ثانية</span></div>
-    </div><br>
     <a class="btn btn-gold" href="https://wa.me/201124601906?text=%D8%A3%D9%87%D9%84%D8%A7%20%D9%8A%D9%88%D8%B3%D9%81%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D9%85%D9%84%20%D9%85%D9%88%D9%86%D8%AA%D8%A7%D8%AC%20%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88" target="_blank" rel="noopener">احجز بسعر العرض</a>
   </div>
 </div></section>
@@ -290,13 +282,6 @@ footer{border-top:1px solid var(--line2);padding:26px 0;color:var(--dim);font-si
     .then(function(r){return r.json()}).then(function(d){
       if(!d||typeof d.value!=='number')return;ce.textContent=d.value.toLocaleString('en-US');wrap.hidden=false;
     }).catch(function(){});
-  // rolling 3-day offer countdown
-  var END=new Date('2026-11-27T23:59:59+02:00').getTime(),P=259200000;
-  var d=document.getElementById('yz-d'),h=document.getElementById('yz-h'),m=document.getElementById('yz-m'),s=document.getElementById('yz-s');
-  function pad(n){return String(n).padStart(2,'0')}
-  function tick(){var now=Date.now(),left=END-now;if(left<=0)left=P-(now-END)%P;var t=Math.floor(left/1000);
-    d.textContent=pad(Math.floor(t/86400));h.textContent=pad(Math.floor(t%86400/3600));m.textContent=pad(Math.floor(t%3600/60));s.textContent=pad(t%60)}
-  tick();setInterval(tick,1000);
   // comment form -> WhatsApp
   var f=document.getElementById('yz-comment-form');
   f.addEventListener('submit',function(e){e.preventDefault();
@@ -330,4 +315,4 @@ footer{border-top:1px solid var(--line2);padding:26px 0;color:var(--dim);font-si
 })();
 </script>
 </body>
-</html>
+                                     </html>
